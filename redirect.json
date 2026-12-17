@@ -1,5 +1,6 @@
 {
-  "url": "https://simon-anymore-cape-buttons.trycloudflare.com",
-  "updatedAt": "2026-10-27",
-  "note": "URL de l'application TIC MASTER. Mettre à jour ce fichier si l'adresse du serveur change."
+  "url": "https://ticmaster.onrender.com",
+  "fallback": "https://aupairworldmada.pythonanywhere.com",
+  "updatedAt": "2026-12-17",
+  "note": "URL de l'application TIC MASTER. Mettre à jour ce fichier si le serveur change d'adresse, sans toucher à index.html."
 }
