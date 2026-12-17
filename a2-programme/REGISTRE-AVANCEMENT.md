@@ -101,7 +101,26 @@ Dernier résultat : `python3 verifier_integration.py` → `VERDICT OK`
 (conservation : aucune table existante modifiée ; rechargement identique ;
 accès A1/B1/B2 = 403, A2/admin = 200 sur 400 pages et 4 API).
 
-## 5. À reprendre
+## 5. Déploiement Render — état au 2026-12-17
+
+| Élément | Valeur |
+|---|---|
+| Cible | `rzkmyazi/ticmaster`, branche `main` |
+| Base du commit | `5bda71865e955ff60fae14b994351581d6c881e1` |
+| Commit prêt | `fd7a7c65b0e5e9d1b88d207b9d10c9fe29323c47` |
+| Pré-vol | `pytest tests/test_a2_1060.py` → 90 passed ; `verifier_a2.py` → VERDICT OK |
+| Poussé | **non** — `git push` refusé (403) |
+
+**Blocage** : le jeton GitHub de cette session écrit dans
+`rzkmyazi.github.io` mais **pas** dans `rzkmyazi/ticmaster`
+(`403 Resource not accessible by integration`, testé sur `git push` et sur
+l'API contents). Le commit est prêt localement ; il ne demande qu'à être poussé.
+
+**Pour débloquer** : reconnecter GitHub dans Arena avec un jeton ayant accès
+à `rzkmyazi/ticmaster` (ou ajouter ce dépôt au jeton existant), puis repousser
+`fd7a7c6` sur `main`. Render redéploie automatiquement.
+
+## 6. À reprendre
 
 1. **Livraison** : copier `a2-programme/app/…` dans `rzkmyazi/ticmaster`,
    appliquer `appliquer_patches.py`, relancer le serveur, vérifier
