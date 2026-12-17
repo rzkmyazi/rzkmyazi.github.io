@@ -8,9 +8,15 @@ modifié par cette session**.
 ## Application
 
 ```bash
-# à la racine de rzkmyazi/ticmaster, après avoir copié le paquet A2
-python3 a2-programme/app/patches/appliquer_patches.py
+# 1. copier le contenu du paquet dans l'application
+#    (a2-programme/app/*  →  ticmaster/app/)
+# 2. à la racine de rzkmyazi/ticmaster
+python3 app/patches/appliquer_patches.py
 ```
+
+Le script retrouve tout seul la racine de l'application (le dossier qui
+contient `app/__init__.py`) ; il peut aussi être lancé depuis un dossier
+`a2-programme/app/patches/` resté à la racine.
 
 Le script est **ancré** (il refuse d'écrire si le texte attendu a changé) et
 **idempotent** (le relancer ne double rien). Il applique cinq remplacements :

@@ -2,12 +2,14 @@
 """Application des correctifs d'intégration du parcours A2.1 — TIC MASTER.
 
 Ce script s'exécute **dans le dépôt `rzkmyazi/ticmaster`** (à la racine), pas
-dans ce dépôt de portail. Il applique les trois modifications d'intégration :
+dans ce dépôt de portail. Il applique les cinq modifications d'intégration :
 
-1. `app/__init__.py` — enregistrement du blueprint `a2` + graine de contenu ;
-2. `app/blueprints/allemagne.py` — la page « Mes cours d'allemand » fournit
+1. `app/__init__.py` — enregistrement du blueprint `a2` ;
+2. `app/__init__.py` — graine de contenu A2.1 ;
+3. `app/blueprints/allemagne.py` — la page « Mes cours d'allemand » fournit
    `acces_a2` ;
-3. `app/templates/allemagne/cours.html` — carte d'entrée du parcours A2.1.
+4. `app/templates/allemagne/cours.html` — chargement de `css/a2.css` ;
+5. `app/templates/allemagne/cours.html` — carte d'entrée du parcours A2.1.
 
 Chaque remplacement est **ancré** : si le texte attendu n'est pas trouvé, le
 script s'arrête avec un message clair plutôt que d'écrire n'importe où. Il est
@@ -21,7 +23,26 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parent.parent
+
+def _racine_projet() -> Path:
+    """Remonte jusqu'à la racine de l'application (celle qui contient `app/`).
+
+    Le script peut être lancé de deux façons, toutes deux supportées :
+
+    * ``python3 app/patches/appliquer_patches.py`` — le paquet a été copié dans
+      `app/` (usage recommandé) ;
+    * ``python3 a2-programme/app/patches/appliquer_patches.py`` — le paquet est
+      resté dans un dossier `a2-programme/` à la racine de l'application.
+    """
+    for candidate in Path(__file__).resolve().parents:
+        if (candidate / "app" / "__init__.py").is_file() and \
+                (candidate / "app" / "blueprints").is_dir():
+            return candidate
+    # Repli : deux niveaux au-dessus du script.
+    return Path(__file__).resolve().parents[2]
+
+
+RACINE = _racine_projet()
 
 
 def _patch(chemin: str, ancien: str, nouveau: str, marque: str) -> bool:

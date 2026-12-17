@@ -172,7 +172,7 @@ complet est conservé. La page « Évaluations » porte la mention :
 1. Copier `a2-programme/app/a2_contenu/`, `a2_models.py`, `a2_acces.py`,
    `a2_chargement.py`, `blueprints/a2.py`, `templates/allemagne/a2/`,
    `static/css/a2.css`, `static/js/a2.js` dans l'application.
-2. À la racine de `ticmaster` : `python3 a2-programme/app/patches/appliquer_patches.py`
+2. À la racine de `ticmaster` : `python3 app/patches/appliquer_patches.py`
    (idempotent, ancré ; modifie `app/__init__.py`,
    `app/blueprints/allemagne.py`, `app/templates/allemagne/cours.html`).
 3. Copier `tests/test_a2_1060.py` dans `tests/` et lancer

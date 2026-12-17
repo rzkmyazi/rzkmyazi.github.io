@@ -83,9 +83,11 @@ clés          uniques, stables : u01-l01, u01-l01-ex01, u01-eval, st1 …
 | `app/templates/allemagne/cours.html` | charge `css/a2.css` | balise `<link>` `a1.css` |
 | `app/templates/allemagne/cours.html` | carte d'entrée A2.1 | carte `a1-entree` |
 
-Application : `python3 a2-programme/app/patches/appliquer_patches.py` (à la
-racine de `ticmaster`). Le script est **ancré** et **idempotent** : il refuse
-d'écrire si l'ancre a changé, et ne double rien au rechargement.
+Application : après avoir copié le paquet dans `app/`, lancer
+`python3 app/patches/appliquer_patches.py` (à la racine de `ticmaster`). Le
+script est **ancré** et **idempotent** : il refuse d'écrire si l'ancre a changé,
+et ne double rien au rechargement. Il retrouve tout seul la racine de
+l'application.
 
 ---
 
