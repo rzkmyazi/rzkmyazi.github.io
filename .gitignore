@@ -2,3 +2,6 @@
 Thumbs.db
 
 .gh-state.json
+
+# Copie de travail locale de l'application ticmaster (pas un livrable)
+.scratch/
